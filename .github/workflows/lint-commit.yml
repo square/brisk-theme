@@ -9,7 +9,9 @@ jobs:
     name: Validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: wagoid/commitlint-github-action@v5
+      - uses: actions/checkout@v4.4.0
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
+      - uses: wagoid/commitlint-github-action@v5.5.1
         with:
           helpURL: "${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md"
